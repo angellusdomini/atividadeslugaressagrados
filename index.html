@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerador de Prompt | Lugares Sagrados</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        /* Reset básico e configurações do corpo */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', Arial, sans-serif;
+            background-color: #ffffff; /* COR DE FUNDO ALTERADA PARA BRANCO */
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* Container principal com estilo de cartão */
+        .container {
+            background-color: #ffffff;
+            padding: 30px 40px;
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 900px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #2c5b3b;
+            margin-bottom: 5px; /* Margem ajustada para o subtítulo */
+            font-weight: 600;
+        }
+
+        /* ESTILO PARA O NOVO SUBTÍTULO */
+        .subtitle {
+            text-align: center;
+            color: #6c757d;
+            font-size: 1.1em;
+            margin-bottom: 30px;
+        }
+
+        /* Estilo para seções do formulário */
+        fieldset {
+            border: none;
+            margin-bottom: 20px;
+        }
+
+        legend {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: #2c5b3b;
+            margin-bottom: 15px;
+            padding-bottom: 5px;
+            border-bottom: 2px solid #e0e0e0;
+            width: 100%;
+        }
+        
+        /* Grid para organizar os campos do formulário */
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* Estilização dos rótulos e campos */
+        label {
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #555;
+            font-size: 0.9em;
+        }
+
+        textarea, select, input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1em;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        textarea:focus, select:focus, input[type="text"]:focus {
+            outline: none;
+            border-color: #007bff;
+            box-shadow: 0 0 5px rgba(0, 123, 255, 0.25);
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        /* Grupo de botões */
+        .button-group {
+            display: flex;
+            justify-content: flex-start;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 12px 20px;
+            cursor: pointer;
+            border: none;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+        }
+        
+        .btn-primary {
+            background-color: #007bff;
+            color: white;
+        }
+        .btn-primary:hover { background-color: #0056b3; }
+
+        .btn-secondary {
+            background-color: #6c757d;
+            color: white;
+        }
+        .btn-secondary:hover { background-color: #5a6268; }
+        
+        .btn-danger {
+            background-color: #dc3545;
+            color: white;
+        }
+        .btn-danger:hover { background-color: #c82333; }
+
+        /* Área de resultado */
+        h2 {
+            margin-top: 30px;
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+            color: #333;
+        }
+
+        #resultado {
+            background: #e9ecef;
+            padding: 15px;
+            border: 1px solid #ced4da;
+            border-radius: 8px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            color: #495057;
+            min-height: 100px;
+            font-size: 0.95em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>ATIVIDADE DE ENSINO RELIGIOSO</h1>
+        <p class="subtitle">Lugares Sagrados</p>
+
+        <div class="form-group">
+            <label for="textoBase">Texto base para o storybook:</label>
+            <textarea id="textoBase" rows="4" placeholder="Cole aqui o texto ou a história base..."></textarea>
+        </div>
+
+        <fieldset>
+            <legend>Criação do Protagonista</legend>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="nome">Nome do protagonista:</label>
+                    <input type="text" id="nome" placeholder="Ex: Davi, Maria, Kael">
+                </div>
+                <div class="form-group">
+                    <label for="pele">Cor da pele:</label>
+                    <select id="pele">
+                        <option>Clara</option>
+                        <option>Morena</option>
+                        <option>Parda</option>
+                        <option>Negra</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="olhos">Cor dos olhos:</label>
+                    <select id="olhos">
+                        <option>Castanhos</option>
+                        <option>Pretos</option>
+                        <option>Azuis</option>
+                        <option>Verdes</option>
+                        <option>Cor de Mel</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="cabelo">Tipo de cabelo:</label>
+                    <input type="text" id="cabelo" placeholder="Ex: Curto e preto, longo e ondulado, careca">
+                </div>
+                <div class="form-group">
+                    <label for="altura">Altura:</label>
+                    <select id="altura">
+                        <option>Baixa</option>
+                        <option>Média</option>
+                        <option>Alta</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="tipoCorpo">Tipo de corpo:</label>
+                    <select id="tipoCorpo">
+                        <option>Magro</option>
+                        <option>Médio</option>
+                        <option>Forte</option>
+                        <option>Acima do peso</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="roupas">Descrição das roupas:</label>
+                    <input type="text" id="roupas" placeholder="Ex: Túnica simples, roupas de explorador">
+                </div>
+                <div class="form-group">
+                    <label for="acessorios">Acessórios:</label>
+                    <input type="text" id="acessorios" placeholder="Ex: Colar, óculos, chapéu">
+                </div>
+                <div class="form-group">
+                    <label for="personalidade">Personalidade (até 3 adjetivos):</label>
+                    <input type="text" id="personalidade" placeholder="Ex: Corajoso, curioso, sereno">
+                </div>
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend>Direção de Arte e Cena</legend>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="estilo">Estilo do storybook:</label>
+                    <select id="estilo">
+                        <option>Cartoon</option>
+                        <option>Realista</option>
+                        <option>Mangá/Anime</option>
+                        <option>Aquarela</option>
+                        <option>Arte digital 3D</option>
+                        <option>Recorte e colagem</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="paleta">Paleta de cores:</label>
+                    <select id="paleta">
+                        <option>Quentes (tons de pôr do sol)</option>
+                        <option>Frias (tons de azul e roxo)</option>
+                        <option>Terrosas (marrons, verdes e ocres)</option>
+                        <option>Pastel (suaves e delicadas)</option>
+                        <option>Monocromática (variações de uma cor)</option>
+                        <option>Vibrante e Saturada</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="atmosfera">Atmosfera:</label>
+                    <input type="text" id="atmosfera" placeholder="Ex: Pacífica, misteriosa, solene, alegre">
+                </div>
+            </div>
+             <div class="form-group">
+                <label for="ambiente">Ambiente de fundo:</label>
+                <textarea id="ambiente" rows="2" placeholder="Descreva o cenário ou lugar sagrado..."></textarea>
+            </div>
+             <div class="form-group">
+                <label for="cenaInicial">Cena inicial:</label>
+                <textarea id="cenaInicial" rows="2" placeholder="Descreva a ação inicial do personagem..."></textarea>
+            </div>
+        </fieldset>
+        
+        <div class="button-group">
+            <button class="btn-primary" onclick="gerarPrompt()">Gerar Resumo</button>
+            <button class="btn-secondary" onclick="copiarPrompt()">Copiar</button>
+            <button class="btn-danger" onclick="limparCampos()">Limpar Tudo</button>
+        </div>
+
+        <h2>Resumo gerado:</h2>
+        <div id="resultado"></div>
+    </div>
+
+<script>
+    function gerarPrompt() {
+        const textoBase = document.getElementById('textoBase').value;
+        const estilo = document.getElementById('estilo').value;
+        const nome = document.getElementById('nome').value;
+        const altura = document.getElementById('altura').value;
+        const tipoCorpo = document.getElementById('tipoCorpo').value;
+        const cabelo = document.getElementById('cabelo').value;
+        const olhos = document.getElementById('olhos').value;
+        const pele = document.getElementById('pele').value;
+        const roupas = document.getElementById('roupas').value;
+        const acessorios = document.getElementById('acessorios').value || 'nenhum acessório'; // Valor padrão
+        const personalidade = document.getElementById('personalidade').value;
+        const cenaInicial = document.getElementById('cenaInicial').value;
+        const ambiente = document.getElementById('ambiente').value;
+        const paleta = document.getElementById('paleta').value;
+        const atmosfera = document.getElementById('atmosfera').value;
+
+        const prompt = `A partir do texto a seguir, crie um storybook no estilo ${estilo}, com um protagonista humano chamado ${nome}. Ele(a) tem altura ${altura}, corpo ${tipoCorpo}, cabelo ${cabelo}, olhos ${olhos}, pele ${pele}, veste ${roupas} e usa ${acessorios}. Sua personalidade é ${personalidade}, e isso deve se refletir na expressão e postura. O personagem está ${cenaInicial}. O cenário de fundo é ${ambiente}. Use uma paleta de cores ${paleta} para criar uma atmosfera ${atmosfera}.\n\nTexto base: "${textoBase}"`;
+
+        document.getElementById('resultado').textContent = prompt;
+    }
+
+    function copiarPrompt() {
+        const resultado = document.getElementById('resultado').textContent;
+        if (resultado) {
+            navigator.clipboard.writeText(resultado).then(() => {
+                alert('Resumo copiado!');
+            }).catch(err => {
+                alert('Erro ao copiar.');
+                console.error('Erro ao copiar: ', err);
+            });
+        } else {
+            alert('Não há nada para copiar.');
+        }
+    }
+
+    function limparCampos() {
+        document.querySelectorAll('input, textarea, select').forEach(el => el.value = '');
+        document.getElementById('resultado').textContent = '';
+        // Reseta os selects para a primeira opção
+        document.querySelectorAll('select').forEach(el => el.selectedIndex = 0);
+    }
+</script>
+</body>
+</html>
